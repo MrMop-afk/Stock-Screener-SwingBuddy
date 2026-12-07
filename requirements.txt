@@ -1,0 +1,5 @@
+pandas>=2.2
+PyYAML>=6.0
+yfinance>=0.2.50
+tzdata
+pytest>=8.0

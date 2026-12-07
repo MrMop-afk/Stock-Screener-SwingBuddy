@@ -1,0 +1,12 @@
+# Numbers the program uses. Keep in step with SPEC.md.
+universe:
+  min_price: 5
+  min_avg_dollar_volume: 10000000   # $10M
+  dollar_volume_window: 20          # trading days
+  max_stale_days: 5                 # latest bar can be this many calendar days old
+shariah:
+  enabled: false                    # not built yet
+data:
+  start: "2010-01-01"
+  cache_dir: data/prices
+  cache_max_age_hours: 12

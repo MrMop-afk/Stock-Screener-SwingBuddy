@@ -1,0 +1,1 @@
+# Copy this file to exclusions.txt (ignored by Git) and add one ticker per line.
