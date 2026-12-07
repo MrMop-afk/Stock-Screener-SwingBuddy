@@ -10,12 +10,9 @@ Every check uses only information available on the test date.
 - [ ] 20-day average dollar volume at least $10M
 - [ ] Market cap at least $2B (price on test date x latest filed share count, same split basis)
 
-## Gate 1: Halal and exclusions
-- [ ] Core business is permissible
-- [ ] Impermissible revenue 5% of total or less (manual review, flag if unknown)
-- [ ] Interest-bearing debt / market cap 30% or less
-- [ ] Interest-bearing cash and securities / market cap 30% or less
+## Gate 1: Exclusions
 - [ ] Not on the Israeli-connection exclusion list
+- Deferred: AAOIFI Shariah screening will be added later. Results are NOT halal screened yet.
 
 ## Gate 2: Financials
 - [ ] Net debt / EBITDA below 3 (net cash passes, negative EBITDA fails)
@@ -71,6 +68,7 @@ Equal-weighted percentiles.
 
 ## Known limitations
 - Free price data misses many delisted stocks, so results will look better than reality
-- Historical halal business screening and exclusion list are approximate
+- No Shariah screening yet, so picks and backtest results include non-compliant stocks
+- Historical use of the exclusion list is approximate
 - Past earnings dates use actual report dates, which may differ from what was scheduled then
 - Today's industry labels are applied to the past

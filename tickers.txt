@@ -1,0 +1,10 @@
+# Sample list for testing. One ticker per line.
+# Not verified as NYSE/Nasdaq common stock by the program yet.
+AAPL
+MSFT
+NVDA
+COST
+KO
+CAT
+XOM
+HD

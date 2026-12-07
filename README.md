@@ -1,3 +1,30 @@
 This is a swing trading stock screener which I am making for fun. Use at your own risk.
 I will be updating this repo and README as I progress and tweak the algorithm behind the screener. 
 I plan on adding a bot later on after i am satisfied with the test outcomes for the screener. 
+
+
+## Current status
+
+Early build. It checks price, 20-day dollar volume and an exclusion list only.
+It is **not Shariah screened**, and market cap, listing type, financials,
+technical setup, ranking and backtesting are not built yet. The plan is in `SPEC.md`.
+
+## Run it
+
+Needs Python 3.10 or newer.
+
+```
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pytest
+python -m swingbuddy
+```
+
+Settings are in `config.yaml`, tickers in `tickers.txt`. To exclude stocks,
+copy `exclusions.example.txt` to `exclusions.txt`.
+
+## Known limitations
+
+- Prices come from Yahoo through `yfinance`, which is unofficial and can break.
+- Delisted stocks are often missing, so this is not yet suitable for judging returns.
