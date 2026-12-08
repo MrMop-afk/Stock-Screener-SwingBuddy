@@ -24,6 +24,15 @@ python -m swingbuddy
 Settings are in `config.yaml`, tickers in `tickers.txt`. To exclude stocks,
 copy `exclusions.example.txt` to `exclusions.txt`.
 
+## Look at data
+
+```
+python -m swingbuddy.show AAPL MSFT
+```
+
+Prints recent prices, company details and latest annual statement values. No filtering.
+Company data is today's snapshot and must not be used in backtests.
+
 ## Known limitations
 
 - Prices come from Yahoo through `yfinance`, which is unofficial and can break.
