@@ -33,6 +33,16 @@ python -m swingbuddy.show AAPL MSFT
 Prints recent prices, company details and latest annual statement values. No filtering.
 Company data is today's snapshot and must not be used in backtests.
 
+## SEC EDGAR filings
+
+Copy `.env.example` to `.env`, put your name and email in it, then:
+
+```
+python -m swingbuddy.sec AAPL
+```
+
+Add `--as-of 2020-08-28` to see only what had been filed before that day.
+
 ## Known limitations
 
 - Prices come from Yahoo through `yfinance`, which is unofficial and can break.
