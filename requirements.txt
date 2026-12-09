@@ -1,6 +1,6 @@
 pandas>=2.2
 PyYAML>=6.0
-yfinance>=0.2.50
+yfinance>=1.8
 tzdata
 python-dotenv>=1.0
 pytest>=8.0

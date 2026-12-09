@@ -18,9 +18,16 @@ COLUMNS = ["open", "high", "low", "close", "volume", "split", "raw_close"]
 
 def download_yahoo(ticker, start):
     import yfinance as yf  # imported here so tests run without network access
+    from yfinance.exceptions import YFPricesMissingError
 
-    # No end date: every split up to today is needed to rebuild raw prices.
-    return yf.Ticker(ticker).history(start=start, auto_adjust=False, actions=True)
+    # By default yfinance hides failures and returns an empty table.
+    # Turn that off so a broken download is not mistaken for missing data.
+    yf.config.debug.hide_exceptions = False
+    try:
+        # No end date: every split up to today is needed to rebuild raw prices.
+        return yf.Ticker(ticker).history(start=start, auto_adjust=False, actions=True)
+    except YFPricesMissingError:  # Yahoo has no prices for this ticker
+        return None
 
 
 def clean(frame, now=None):

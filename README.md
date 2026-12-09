@@ -42,6 +42,11 @@ python -m swingbuddy.sec AAPL
 ```
 
 Add `--as-of 2020-08-28` to see only what had been filed before that day.
+If a value shows `missing`, add `--find Interest` (or another word) to see which
+names that company uses.
+
+EPS and share counts are adjusted for splits using Yahoo's split history. Yahoo
+may record some spin-offs as splits, so check these around corporate events.
 
 ## Known limitations
 
