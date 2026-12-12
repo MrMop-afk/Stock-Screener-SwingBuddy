@@ -12,7 +12,8 @@ SCHEMA = {
         "max_stale_days": int,
     },
     "shariah": {"enabled": bool},
-    "data": {"start": str, "cache_dir": str, "cache_max_age_hours": NUMBER},
+    "data": {"start": str, "cache_dir": str, "cache_max_age_hours": NUMBER,
+             "sec_cache_dir": str},
 }
 
 

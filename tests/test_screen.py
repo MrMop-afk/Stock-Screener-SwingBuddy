@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from swingbuddy.__main__ import screen
+from swingbuddy.__main__ import nothing_loaded, screen
 from swingbuddy.config import ConfigError, load_config
 from swingbuddy.data import NEW_YORK, clean, load_prices
 from swingbuddy.universe import check_universe, read_tickers
@@ -106,7 +106,7 @@ def test_exclusions_and_errors_do_not_stop_the_run():
         return clean(yahoo_frame([50.0] * 20), now=LATER)
 
     results = screen(["BAD", "SKIP", "GOOD"], {"SKIP"}, "2024-01-29", CONFIG, loader=loader)
-    assert results["result"].tolist() == ["missing", "fail", "pass"]
+    assert results["result"].tolist() == ["error", "fail", "pass"]
 
 
 def test_read_tickers(tmp_path):
@@ -129,3 +129,20 @@ def test_bad_config_is_rejected(tmp_path, change):
     path.write_text(yaml.safe_dump(config))
     with pytest.raises(ConfigError):
         load_config(path)
+
+
+def test_bar_date_shows_which_day_was_used():
+    def loader(ticker, config, refresh=False):
+        return clean(yahoo_frame([50.0] * 20), now=LATER)
+
+    results = screen(["GOOD"], set(), "2024-01-31", CONFIG, loader=loader)
+    assert results["bar_date"].tolist() == ["2024-01-29"]
+
+
+def test_run_with_no_data_at_all_is_a_failure():
+    def loader(ticker, config, refresh=False):
+        return clean(pd.DataFrame())
+
+    results = screen(["A", "SKIP"], {"SKIP"}, "2024-01-29", CONFIG, loader=loader)
+    assert nothing_loaded(results, {"SKIP"})
+    assert not nothing_loaded(results[results["ticker"] == "SKIP"], {"SKIP"})
